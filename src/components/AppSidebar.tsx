@@ -27,8 +27,8 @@ export function AppSidebar() {
     <Sidebar className="border-r border-sidebar-border">
       <SidebarContent>
         <div className="p-6 border-b border-sidebar-border">
-          <h2 className="text-xl font-bold text-sidebar-foreground">Motorcycle Manual</h2>
-          <p className="text-sm text-muted-foreground mt-1">Digital Service Guide</p>
+          <h2 className="text-xl font-bold text-sidebar-foreground">CBT</h2>
+          <p className="text-sm text-muted-foreground mt-1">Computer Based Training</p>
         </div>
 
         <SidebarGroup>

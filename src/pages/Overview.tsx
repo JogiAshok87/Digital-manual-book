@@ -1,17 +1,50 @@
 import { Play } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import heroImage from "@/assets/motorcycle-hero.jpg";
+import image1 from "@/assets/image1.png";
+import image2 from "@/assets/image2.png";
+import image3 from "@/assets/image3.png";
 
 const Overview = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <div className="relative h-[400px] overflow-hidden">
-        <img 
-          src={heroImage} 
-          alt="Modern motorcycle in workshop" 
-          className="w-full h-full object-cover"
-        />
+        <Carousel className="w-full h-full">
+          <CarouselContent>
+            <CarouselItem>
+              <img
+                src={heroImage}
+                alt="Modern motorcycle in workshop"
+                className="w-full h-[400px] object-cover"
+              />
+            </CarouselItem>
+            <CarouselItem>
+              <img
+                src={image1}
+                alt="Motorcycle image 1"
+                className="w-full h-[400px] object-cover"
+              />
+            </CarouselItem>
+            <CarouselItem>
+              <img
+                src={image2}
+                alt="Motorcycle image 2"
+                className="w-full h-[400px] object-cover"
+              />
+            </CarouselItem>
+            <CarouselItem>
+              <img
+                src={image3}
+                alt="Motorcycle image 3"
+                className="w-full h-[400px] object-cover"
+              />
+            </CarouselItem>
+          </CarouselContent>
+          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10" />
+          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10" />
+        </Carousel>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
@@ -42,7 +75,7 @@ const Overview = () => {
               <iframe
                 width="100%"
                 height="100%"
-                src="https://www.youtube.com/embed/tqY3VHubd_g"
+                src="https://www.youtube.com/embed/AwiEHtP0LcI"
                 title="Motorcycle Basics"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

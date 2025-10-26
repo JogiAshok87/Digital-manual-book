@@ -4,12 +4,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ChecklistItem } from "@/components/ChecklistItem";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import engineImg from "@/assets/entities/engine-main.png";
+import seatingImg from "@/assets/entities/seating-main.png";
+import lightingImg from "@/assets/entities/lighting-main.png";
+import brakingImg from "@/assets/entities/braking-main.png";
+import transmissionImg from "@/assets/entities/transmission-main.png";
+import suspensionImg from "@/assets/entities/suspension-main.png";
+import fuelImg from "@/assets/entities/fuel-main.png";
+import electricalImg from "@/assets/entities/electrical-main.png";
+import coolingImg from "@/assets/entities/cooling-main.png";
+import exhaustImg from "@/assets/entities/exhaust-main.png";
+import intakeImg from "@/assets/entities/intake-main.png";
 
 const entities = [
   {
     id: "engine",
     name: "Engine Entity",
     icon: Cog,
+    image: engineImg,
     description: "The heart of your motorcycle, converting fuel into mechanical power through combustion.",
     assembly: [
       "Clean the engine block and ensure all surfaces are free from debris",
@@ -46,6 +58,7 @@ const entities = [
     id: "seating",
     name: "Seating Entity",
     icon: Armchair,
+    image: seatingImg,
     description: "Provides rider comfort and support, crucial for long-distance riding and control.",
     assembly: [
       "Clean mounting points on the frame",
@@ -81,6 +94,7 @@ const entities = [
     id: "lighting",
     name: "Lighting System Entity",
     icon: Lightbulb,
+    image: lightingImg,
     description: "Ensures visibility and safety through headlights, taillights, and turn signals.",
     assembly: [
       "Connect wiring harness to lighting unit",
@@ -117,6 +131,7 @@ const entities = [
     id: "braking",
     name: "Braking System Entity",
     icon: CircleDot,
+    image: brakingImg,
     description: "Critical safety system that slows and stops the motorcycle through hydraulic or mechanical force.",
     assembly: [
       "Install brake calipers with new mounting bolts",
@@ -153,6 +168,7 @@ const entities = [
     id: "transmission",
     name: "Transmission Entity",
     icon: Settings,
+    image: transmissionImg,
     description: "Transfers and modulates engine power to the rear wheel through multiple gear ratios.",
     assembly: [
       "Install transmission shafts with proper alignment",
@@ -189,6 +205,7 @@ const entities = [
     id: "suspension",
     name: "Suspension Entity",
     icon: Gauge,
+    image: suspensionImg,
     description: "Absorbs road irregularities and maintains tire contact for optimal handling and comfort.",
     assembly: [
       "Install fork seals and bushings properly",
@@ -225,6 +242,7 @@ const entities = [
     id: "fuel",
     name: "Fuel System Entity",
     icon: Fuel,
+    image: fuelImg,
     description: "Stores and delivers fuel to the engine through carburetor or fuel injection system.",
     assembly: [
       "Clean fuel tank interior and check for rust or debris",
@@ -261,6 +279,7 @@ const entities = [
     id: "electrical",
     name: "Electrical System Entity",
     icon: Zap,
+    image: electricalImg,
     description: "Powers all electrical components including ignition, charging, and accessories.",
     assembly: [
       "Install battery with correct polarity (positive first)",
@@ -297,6 +316,7 @@ const entities = [
     id: "cooling",
     name: "Cooling System Entity",
     icon: Droplet,
+    image: coolingImg,
     description: "Regulates engine temperature through liquid coolant or air flow to prevent overheating.",
     assembly: [
       "Install radiator with new mounting hardware",
@@ -333,6 +353,7 @@ const entities = [
     id: "exhaust",
     name: "Exhaust System Entity",
     icon: Wind,
+    image: exhaustImg,
     description: "Channels combustion gases away from engine while reducing noise and emissions.",
     assembly: [
       "Clean exhaust port surfaces on cylinder head",
@@ -369,6 +390,7 @@ const entities = [
     id: "intake",
     name: "Air Intake & Filtration Entity",
     icon: Filter,
+    image: intakeImg,
     description: "Supplies clean, measured air to the engine for proper combustion and performance.",
     assembly: [
       "Install clean air filter element",
@@ -450,6 +472,19 @@ const Entities = () => {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-6 pb-6">
+                  {/* Entity Hero Image */}
+                  <div className="relative w-full h-64 md:h-80 rounded-lg overflow-hidden mb-6 mt-4 shadow-lg">
+                    <img
+                      src={entity.image}
+                      alt={entity.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h4 className="text-2xl font-bold text-foreground drop-shadow-lg">{entity.name}</h4>
+                    </div>
+                  </div>
+
                   <Tabs defaultValue="assembly" className="mt-4">
                     <TabsList className="grid w-full grid-cols-5 bg-secondary">
                       <TabsTrigger value="assembly">Assembly</TabsTrigger>
@@ -507,7 +542,18 @@ const Entities = () => {
                           <CardTitle>Technical Overview</CardTitle>
                         </CardHeader>
                         <CardContent>
-                          <p className="text-foreground">{entity.description}</p>
+                          <div className="flex flex-col md:flex-row gap-4">
+                            <div className="flex-1">
+                              <p className="text-foreground">{entity.description}</p>
+                            </div>
+                            <div className="flex-shrink-0">
+                              <img
+                                src={entity.image}
+                                alt={`${entity.name} illustration`}
+                                className="w-full max-w-sm h-auto rounded-lg border border-border"
+                              />
+                            </div>
+                          </div>
                         </CardContent>
                       </Card>
                     </TabsContent>
